@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildWordTimeline, findActiveWord } from './sync-engine.js';
+import {
+  buildWordTimeline,
+  findActiveWord,
+  buildPageSegmentsTimeline,
+  mapPageTimeToSegment,
+  mapSegmentTimeToPageTime
+} from './sync-engine.js';
 
 const page1 = JSON.parse(
   readFileSync(new URL('./data/page1.json', import.meta.url), 'utf-8')
@@ -44,4 +50,43 @@ test('findActiveWord handles gaps and end of recitation', () => {
   assert.equal(afterEnd.activeIndex, -1);
   assert.equal(afterEnd.activeWord, null);
   assert.equal(afterEnd.spokenThroughIndex, timeline.length - 1);
+});
+
+test('buildPageSegmentsTimeline and page-time mapping handle multi-surah pages', () => {
+  const mockMultiSurahPage = {
+    pageNumber: 604,
+    surahNumber: 112,
+    audioSegments: [
+      { surahNumber: 112, startMs: 0, endMs: 10000, audioSrc: '112.mp3' },
+      { surahNumber: 113, startMs: 0, endMs: 12000, audioSrc: '113.mp3' }
+    ],
+    verses: [
+      {
+        verseKey: '112:1',
+        surahNumber: 112,
+        verseNumber: 1,
+        words: [{ id: 1, verseKey: '112:1', verseNumber: 1, position: 1, charType: 'word', startMs: 0, endMs: 2000, textUthmani: 'قُلْ' }]
+      },
+      {
+        verseKey: '113:1',
+        surahNumber: 113,
+        verseNumber: 1,
+        words: [{ id: 2, verseKey: '113:1', verseNumber: 1, position: 1, charType: 'word', startMs: 500, endMs: 2500, textUthmani: 'قُلْ' }]
+      }
+    ]
+  };
+
+  const { segments, totalDurationMs } = buildPageSegmentsTimeline(mockMultiSurahPage);
+  assert.equal(segments.length, 2);
+  assert.equal(totalDurationMs, 22000);
+  assert.equal(segments[0].timeline.length, 1);
+  assert.equal(segments[1].timeline.length, 1);
+  assert.equal(segments[1].pageOffsetMs, 10000);
+
+  const mapped = mapPageTimeToSegment(segments, 11500);
+  assert.equal(mapped.segmentIndex, 1);
+  assert.equal(mapped.audioTimeMs, 1500);
+
+  const backToPage = mapSegmentTimeToPageTime(segments, 1, 1500);
+  assert.equal(backToPage, 11500);
 });

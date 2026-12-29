@@ -5,19 +5,23 @@
  */
 
 /**
- * Build a sorted array of timed word entries from Page 1 verses.
+ * Build a sorted array of timed word entries from page verses.
  * @param {Array} verses
- * @returns {Array<{id: number, verseKey: string, verseNumber: number, position: number, startMs: number, endMs: number, textUthmani: string, translation: string, transliteration: string}>}
+ * @param {number} [surahNumber] - Optional surah filter for multi-surah pages
+ * @returns {Array<{id: number, verseKey: string, verseNumber: number, surahNumber: number, position: number, startMs: number, endMs: number, textUthmani: string, translation: string, transliteration: string}>}
  */
-export function buildWordTimeline(verses) {
+export function buildWordTimeline(verses, surahNumber = null) {
   const timeline = [];
   for (const verse of verses) {
+    const vSurah = verse.surahNumber ?? Number(String(verse.verseKey).split(':')[0]);
+    if (surahNumber !== null && vSurah !== surahNumber) continue;
     for (const word of verse.words) {
       if (word.charType === 'word' && word.startMs !== null && word.endMs !== null) {
         timeline.push({
           id: word.id,
           verseKey: word.verseKey,
           verseNumber: word.verseNumber,
+          surahNumber: word.surahNumber ?? vSurah,
           position: word.position,
           startMs: word.startMs,
           endMs: word.endMs,
@@ -80,3 +84,96 @@ export function findActiveWord(timeline, timeMs) {
     spokenThroughIndex: candidate
   };
 }
+
+/**
+ * Build page-level audio segments with per-surah timelines and cumulative page offsets.
+ * Supports pages containing 1, 2, or 3 surahs (e.g., Page 604).
+ *
+ * @param {object} pageData
+ * @returns {{ segments: Array, totalDurationMs: number }}
+ */
+export function buildPageSegmentsTimeline(pageData) {
+  const rawSegments = pageData.audioSegments && pageData.audioSegments.length > 0
+    ? pageData.audioSegments
+    : [
+        {
+          surahNumber: pageData.surahNumber,
+          startMs: 0,
+          endMs: pageData.verses?.[pageData.verses.length - 1]?.timestampTo ?? 0,
+          audioSrc: pageData.reciter?.audioSrc ?? '',
+          fallbackAudioSrc: pageData.reciter?.fallbackAudioSrc ?? ''
+        }
+      ];
+
+  let offsetMs = 0;
+  const segments = rawSegments.map((seg) => {
+    const startMs = Math.max(0, Number(seg.startMs) || 0);
+    const endMs = Math.max(startMs, Number(seg.endMs) || startMs);
+    const durationMs = endMs - startMs;
+    const timeline = buildWordTimeline(pageData.verses || [], seg.surahNumber);
+    const entry = {
+      surahNumber: seg.surahNumber,
+      startMs,
+      endMs,
+      durationMs,
+      pageOffsetMs: offsetMs,
+      audioSrc: seg.audioSrc,
+      fallbackAudioSrc: seg.fallbackAudioSrc || seg.audioSrc,
+      timeline
+    };
+    offsetMs += durationMs;
+    return entry;
+  });
+
+  return { segments, totalDurationMs: offsetMs };
+}
+
+/**
+ * Map a page-relative time (0..totalDurationMs) to the target segment and audio timestamp.
+ *
+ * @param {Array} segments
+ * @param {number} pageTimeMs
+ * @returns {{ segmentIndex: number, segment: object | null, audioTimeMs: number }}
+ */
+export function mapPageTimeToSegment(segments, pageTimeMs) {
+  if (!segments || segments.length === 0) {
+    return { segmentIndex: -1, segment: null, audioTimeMs: 0 };
+  }
+  const clamped = Math.max(0, pageTimeMs);
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    const segEndOnPage = seg.pageOffsetMs + seg.durationMs;
+    if (clamped < segEndOnPage || i === segments.length - 1) {
+      const localMs = Math.min(seg.durationMs, Math.max(0, clamped - seg.pageOffsetMs));
+      return {
+        segmentIndex: i,
+        segment: seg,
+        audioTimeMs: seg.startMs + localMs
+      };
+    }
+  }
+  const last = segments[segments.length - 1];
+  return {
+    segmentIndex: segments.length - 1,
+    segment: last,
+    audioTimeMs: last.endMs
+  };
+}
+
+/**
+ * Map an active segment's audio timestamp (ms) back to page-relative time (ms).
+ *
+ * @param {Array} segments
+ * @param {number} segmentIndex
+ * @param {number} audioTimeMs
+ * @returns {number}
+ */
+export function mapSegmentTimeToPageTime(segments, segmentIndex, audioTimeMs) {
+  if (!segments || segmentIndex < 0 || segmentIndex >= segments.length) {
+    return 0;
+  }
+  const seg = segments[segmentIndex];
+  const localMs = Math.min(seg.durationMs, Math.max(0, audioTimeMs - seg.startMs));
+  return seg.pageOffsetMs + localMs;
+}
+

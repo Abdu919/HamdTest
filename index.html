@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>سورة الفاتحة — الصفحة ١ | Word-by-Word Quran Recitation</title>
+    <title>المصحف الشريف — Word-by-Word Quran Recitation</title>
     <meta
       name="description"
-      content="Listen to Surah Al-Fatihah (Page 1) recited by Mishary Rashid Alafasy with real-time word-by-word highlighting."
+      content="Listen to the entire Holy Quran (604 Mushaf pages) recited by Mishary Rashid Alafasy with real-time word-by-word highlighting."
     />
     <link
       rel="icon"
@@ -24,10 +24,55 @@
     <div id="app">
       <header class="top-bar" dir="ltr">
         <div class="top-bar-inner">
-          <div class="brand">
-            <span class="brand-badge">Page 1</span>
-            <h1 class="brand-title">Surah Al-Fatihah</h1>
+          <div class="nav-group">
+            <select
+              id="surah-select"
+              class="nav-select nav-select-surah"
+              aria-label="Select Surah"
+              title="Jump to Surah"
+            ></select>
+
+            <select
+              id="juz-select"
+              class="nav-select nav-select-juz"
+              aria-label="Select Juz"
+              title="Jump to Juz"
+            ></select>
+
+            <div class="page-stepper" role="group" aria-label="Page navigation">
+              <button
+                id="btn-prev-page"
+                class="step-btn"
+                type="button"
+                title="Previous page"
+                aria-label="Previous page"
+              >
+                &lsaquo;
+              </button>
+              <label class="page-input-wrap" aria-label="Page number">
+                <input
+                  id="page-input"
+                  class="page-input"
+                  type="number"
+                  min="1"
+                  max="604"
+                  value="1"
+                  inputmode="numeric"
+                />
+                <span class="page-total">/ 604</span>
+              </label>
+              <button
+                id="btn-next-page"
+                class="step-btn"
+                type="button"
+                title="Next page"
+                aria-label="Next page"
+              >
+                &rsaquo;
+              </button>
+            </div>
           </div>
+
           <div class="reciter-pill" title="Single Reciter">
             <span class="reciter-dot" aria-hidden="true"></span>
             <span id="reciter-name">Mishary Rashid Alafasy</span>
@@ -36,23 +81,16 @@
       </header>
 
       <main class="mushaf-stage">
-        <article class="mushaf-page" aria-label="سورة الفاتحة — الصفحة ١">
+        <article id="mushaf-page" class="mushaf-page is-opening-page" aria-label="Mushaf Page">
           <div class="mushaf-inner-frame">
             <div class="page-meta-row" dir="ltr">
-              <span>Juz 1</span>
-              <span class="page-meta-ar" dir="rtl">سُورَةُ الْفَاتِحَةِ</span>
-              <span>Page 1</span>
+              <span id="meta-juz">Juz 1</span>
+              <span id="meta-surah-ar" class="page-meta-ar" dir="rtl">سُورَةُ الْفَاتِحَةِ</span>
+              <span id="meta-page">Page 1</span>
             </div>
 
-            <div class="surah-banner" role="heading" aria-level="2">
-              <div class="surah-banner-ornament">
-                <span class="surah-title-ar" id="surah-title-ar">سُورَةُ الْفَاتِحَةِ</span>
-              </div>
-              <div class="surah-subtitle" dir="ltr">Al-Fatihah · Makkiyah · 7 Verses</div>
-            </div>
-
-            <div id="mushaf-lines" class="mushaf-lines" dir="rtl" lang="ar">
-              <!-- Lines 2-8 rendered dynamically from page1.json -->
+            <div id="mushaf-content" class="mushaf-content" dir="rtl" lang="ar">
+              <!-- Rendered dynamically for pages 1..604 -->
             </div>
 
             <footer class="page-footer" dir="ltr">
@@ -68,8 +106,8 @@
             id="btn-restart"
             class="icon-btn"
             type="button"
-            title="Restart (R)"
-            aria-label="Restart recitation"
+            title="Restart page (R)"
+            aria-label="Restart page recitation"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -108,6 +146,17 @@
           </div>
 
           <button
+            id="btn-auto-next"
+            class="auto-btn is-active"
+            type="button"
+            title="Auto-advance to next page"
+            aria-pressed="true"
+            aria-label="Toggle auto-advance to next page"
+          >
+            Auto
+          </button>
+
+          <button
             id="btn-speed"
             class="speed-btn"
             type="button"
@@ -120,7 +169,7 @@
       </footer>
     </div>
 
-    <audio id="quran-audio" preload="auto"></audio>
+    <audio id="quran-audio" preload="metadata"></audio>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

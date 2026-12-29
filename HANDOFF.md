@@ -6,10 +6,10 @@ This document captures the full context, architecture, decisions, bug fixes, and
 
 ## 1. Goal & Current State
 
-- **Goal**: Build a Mushaf-authentic web application for **Page 1 of the Holy Quran (سورة الفاتحة — Surah Al-Fatihah)** with real-time **word-by-word audio synchronization** for a single reciter (**Sheikh Mishary Rashid Alafasy**).
-- **Current Focus**: Web app files only (`index.html`, `src/`, `vite.config.js`).
+- **Goal**: Build a Mushaf-authentic web application for the **entire Holy Quran (604 Madani Mushaf pages, 114 surahs, 30 juz)** with real-time **word-by-word audio synchronization** for a single reciter (**Sheikh Mishary Rashid Alafasy**, reciter ID `7`).
+- **Current Focus**: Web app files only (`index.html`, `src/`, `public/data/`, `scripts/generate-quran-data.py`, `vite.config.js`).
 - **Android APK Status (PAUSED)**: The user explicitly requested to **pause updating/editing/generating the Android APK** until they ask to resume it.
-  - The existing `android/` project and `releases/HamdTest-debug.apk` were last synced at commit `9528698` (before the `#live-word-bar` removal and fixed Mushaf layout update in `9644d95`).
+  - The existing `android/` project and `releases/HamdTest-debug.apk` were last synced at commit `9528698` (before the `#live-word-bar` removal, fixed Mushaf layout update, and whole-Quran 604-page expansion).
   - Do **not** modify `android/` or `releases/` until the user says so.
 
 ---
