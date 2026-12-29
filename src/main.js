@@ -19,9 +19,6 @@ const iconPause = document.getElementById('icon-pause');
 const scrubber = document.getElementById('audio-scrubber');
 const timeCurrentEl = document.getElementById('time-current');
 const timeTotalEl = document.getElementById('time-total');
-const liveWordArEl = document.getElementById('live-word-ar');
-const liveWordTranslitEl = document.getElementById('live-word-translit');
-const liveWordMeaningEl = document.getElementById('live-word-meaning');
 
 let rafId = null;
 let lastActiveIndex = -2;
@@ -116,15 +113,6 @@ function updatePlayButton(isPlaying) {
   btnPlay.setAttribute('aria-label', isPlaying ? 'Pause recitation' : 'Play recitation');
 }
 
-function updateLiveWordBar(activeWord) {
-  if (!activeWord) {
-    return;
-  }
-  liveWordArEl.textContent = activeWord.textUthmani;
-  liveWordTranslitEl.textContent = activeWord.transliteration;
-  liveWordMeaningEl.textContent = activeWord.translation ? `· ${activeWord.translation}` : '';
-}
-
 function syncHighlight() {
   const timeMs = audioEl.currentTime * 1000;
   const { activeIndex, activeWord, spokenThroughIndex } = findActiveWord(timeline, timeMs);
@@ -150,10 +138,6 @@ function syncHighlight() {
 
   for (const [vk, endEl] of verseEndElements.entries()) {
     endEl.classList.toggle('is-active-verse', activeWord?.verseKey === vk);
-  }
-
-  if (activeWord) {
-    updateLiveWordBar(activeWord);
   }
 }
 

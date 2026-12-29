@@ -36,47 +36,47 @@ body {
 }
 
 #app {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 88px;
+  padding-bottom: 84px;
 }
 
 /* Top Bar */
 .top-bar {
   width: 100%;
-  padding: 10px 20px 4px;
+  padding: 10px 16px 4px;
 }
 
 .top-bar-inner {
-  max-width: 720px;
+  max-width: 640px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .brand-badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent-emerald);
   background: var(--accent-emerald-soft);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
 }
 
 .brand-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink-primary);
   letter-spacing: -0.01em;
@@ -85,19 +85,19 @@ body {
 .reciter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 7px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(184, 142, 66, 0.28);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-primary);
 }
 
 .reciter-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent-emerald);
 }
@@ -109,24 +109,24 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6px 16px 14px;
-  gap: 10px;
+  padding: 6px 12px 10px;
 }
 
+/* Fixed-proportion Mushaf Page that scales cleanly on every device */
 .mushaf-page {
-  width: 100%;
-  max-width: 680px;
+  width: min(100%, 600px, 78dvh);
   background: linear-gradient(180deg, var(--bg-page) 0%, var(--bg-page-edge) 100%);
   border: 2px solid var(--border-frame);
-  border-radius: 16px;
-  padding: 10px;
+  border-radius: 14px;
+  padding: clamp(6px, 1.5vw, 10px);
   box-shadow: var(--shadow-page);
 }
 
 .mushaf-inner-frame {
+  container-type: inline-size;
   border: 1px solid rgba(184, 142, 66, 0.48);
-  border-radius: 10px;
-  padding: 14px 22px 12px;
+  border-radius: 9px;
+  padding: clamp(10px, 3cqi, 18px) clamp(10px, 3.4cqi, 22px);
   background: var(--bg-page);
 }
 
@@ -134,31 +134,31 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: clamp(0.65rem, 2cqi, 0.78rem);
   font-weight: 500;
   color: var(--ink-muted);
-  padding-bottom: 8px;
+  padding-bottom: 1.5cqi;
   border-bottom: 1px solid rgba(184, 142, 66, 0.22);
 }
 
 .page-meta-ar {
   font-family: var(--font-quran);
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 2.5cqi, 0.98rem);
   color: var(--ink-primary);
 }
 
 /* Surah Header Banner */
 .surah-banner {
-  margin: 10px auto 12px;
+  margin: 2cqi auto 2.5cqi;
   text-align: center;
-  padding: 10px 16px 12px;
+  padding: 1.8cqi 2.5cqi 2cqi;
   border-radius: 10px;
   background: linear-gradient(135deg, rgba(184, 142, 66, 0.12), rgba(11, 110, 79, 0.08));
   border: 1px solid rgba(184, 142, 66, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 0.8cqi;
 }
 
 .surah-banner-ornament {
@@ -168,45 +168,47 @@ body {
 .surah-title-ar {
   display: block;
   font-family: var(--font-quran);
-  font-size: clamp(1.5rem, 3.4vw, 1.95rem);
+  font-size: clamp(1.15rem, 5cqi, 1.85rem);
   font-weight: 400;
   color: var(--ink-primary);
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 .surah-subtitle {
-  font-size: 0.76rem;
+  font-size: clamp(0.62rem, 1.9cqi, 0.76rem);
   font-weight: 500;
   color: var(--ink-muted);
   letter-spacing: 0.03em;
 }
 
-/* Mushaf Lines & Words */
+/* Standard Uthmani Mushaf Fixed Lines (never wrap or shift ayat) */
 .mushaf-lines {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 4px 4px 10px;
+  gap: 0.9cqi;
+  padding: 0.8cqi 0 1.6cqi;
 }
 
 .mushaf-line {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: baseline;
-  gap: 4px 9px;
-  line-height: 1.9;
+  white-space: nowrap;
+  gap: 1.1cqi;
+  line-height: 1.95;
   text-align: center;
 }
 
 .word {
   font-family: var(--font-quran);
-  font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+  font-size: clamp(0.82rem, 4.1cqi, 1.72rem);
   color: var(--ink-primary);
-  padding: 1px 6px;
-  border-radius: 8px;
+  padding: 0.2cqi 0.75cqi;
+  border-radius: 6px;
   cursor: pointer;
   user-select: none;
+  flex-shrink: 0;
   transition:
     color 140ms ease,
     background-color 140ms ease,
@@ -231,10 +233,11 @@ body {
 
 .verse-end {
   font-family: var(--font-quran);
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-size: clamp(0.68rem, 3.1cqi, 1.3rem);
   color: var(--accent-gold);
-  padding: 0 3px;
+  padding: 0 0.2cqi;
   user-select: none;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
 }
@@ -246,74 +249,32 @@ body {
 .page-footer {
   display: flex;
   justify-content: center;
-  padding-top: 8px;
+  padding-top: 1.4cqi;
   border-top: 1px solid rgba(184, 142, 66, 0.22);
 }
 
 .page-number-badge {
   font-family: var(--font-quran);
-  font-size: 1rem;
+  font-size: clamp(0.8rem, 2.5cqi, 1rem);
   color: var(--ink-muted);
   padding: 1px 14px;
   border-radius: 999px;
   background: rgba(184, 142, 66, 0.1);
 }
 
-/* Live Word Bar */
-.live-word-bar {
-  width: 100%;
-  max-width: 680px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(184, 142, 66, 0.25);
-  min-height: 54px;
-}
-
-.live-word-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-}
-
-.live-word-ar {
-  font-family: var(--font-quran);
-  font-size: 1.45rem;
-  color: var(--accent-emerald);
-  line-height: 1.7;
-}
-
-.live-word-translit {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.live-word-meaning {
-  font-size: 0.86rem;
-  color: var(--ink-muted);
-}
-
 /* Player Dock */
 .player-dock {
   position: fixed;
   left: 50%;
-  bottom: 18px;
+  bottom: 14px;
   transform: translateX(-50%);
-  width: calc(100% - 28px);
-  max-width: 680px;
+  width: calc(100% - 24px);
+  max-width: 600px;
   background: var(--dock-bg);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(184, 142, 66, 0.36);
   border-radius: 16px;
-  padding: 10px 16px;
+  padding: 9px 14px;
   box-shadow: var(--shadow-dock);
   z-index: 20;
 }
@@ -321,7 +282,7 @@ body {
 .player-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .icon-btn,
@@ -336,8 +297,8 @@ body {
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
   background: transparent;
   color: var(--ink-muted);
@@ -349,8 +310,8 @@ body {
 }
 
 .play-btn {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: var(--accent-emerald);
   color: #ffffff;
@@ -371,12 +332,12 @@ body {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
 .time-text {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
   min-width: 34px;
@@ -384,20 +345,22 @@ body {
 
 .scrubber {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   accent-color: var(--accent-emerald);
   cursor: pointer;
   height: 5px;
 }
 
 .speed-btn {
-  height: 32px;
-  min-width: 46px;
-  padding: 0 10px;
+  height: 30px;
+  min-width: 44px;
+  padding: 0 9px;
   border-radius: 8px;
   background: rgba(184, 142, 66, 0.14);
   color: var(--ink-primary);
   font-family: var(--font-ui);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
 }
 
@@ -410,25 +373,12 @@ body {
 }
 
 @media (max-width: 560px) {
-  .mushaf-page {
-    padding: 8px;
-  }
-
-  .mushaf-inner-frame {
-    padding: 14px 12px;
-  }
-
-  .mushaf-line {
-    gap: 4px 6px;
-    line-height: 2.15;
-  }
-
-  .word {
-    padding: 2px 5px;
+  .top-bar {
+    padding: 8px 12px 2px;
   }
 
   .reciter-pill {
-    font-size: 0.75rem;
-    padding: 5px 10px;
+    font-size: 0.72rem;
+    padding: 4px 9px;
   }
 }
