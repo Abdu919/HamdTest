@@ -1,0 +1,8 @@
+{
+  "appId": "com.hamdtest.app",
+  "appName": "HamdTest",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
