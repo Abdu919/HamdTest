@@ -1,55 +1,55 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="madani">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>المصحف الشريف — Word-by-Word Quran Recitation</title>
+    <title>المصحف الشريف — برواية حفص عن عاصم</title>
     <meta
       name="description"
-      content="Listen to the entire Holy Quran (604 Mushaf pages) recited by Mishary Rashid Alafasy with real-time word-by-word highlighting."
+      content="المصحف الشريف كاملاً (٦٠٤ صفحات) بصوت القارئ مشاري راشد العفاسي مع التتبع اللحظي للكلمات."
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e4f'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fbf7ed' font-size='34' font-family='serif'%3E%D9%A1%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e4f'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff4cb' font-size='34' font-family='serif'%3E%D9%A1%3C/text%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600&family=Scheherazade+New:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="app">
-      <header class="top-bar" dir="ltr">
+      <header class="top-bar" dir="rtl">
         <div class="top-bar-inner">
           <div class="nav-group">
             <select
               id="surah-select"
               class="nav-select nav-select-surah"
-              aria-label="Select Surah"
-              title="Jump to Surah"
+              aria-label="اختر السورة"
+              title="الانتقال إلى السورة"
             ></select>
 
             <select
               id="juz-select"
               class="nav-select nav-select-juz"
-              aria-label="Select Juz"
-              title="Jump to Juz"
+              aria-label="اختر الجزء"
+              title="الانتقال إلى الجزء"
             ></select>
 
-            <div class="page-stepper" role="group" aria-label="Page navigation">
+            <div class="page-stepper" role="group" aria-label="التنقل بين الصفحات">
               <button
                 id="btn-prev-page"
                 class="step-btn"
                 type="button"
-                title="Previous page"
-                aria-label="Previous page"
+                title="الصفحة السابقة"
+                aria-label="الصفحة السابقة"
               >
-                &lsaquo;
+                &rsaquo;
               </button>
-              <label class="page-input-wrap" aria-label="Page number">
+              <label class="page-input-wrap" aria-label="رقم الصفحة">
                 <input
                   id="page-input"
                   class="page-input"
@@ -59,68 +59,71 @@
                   value="1"
                   inputmode="numeric"
                 />
-                <span class="page-total">/ 604</span>
+                <span class="page-total">/ ٦٠٤</span>
               </label>
               <button
                 id="btn-next-page"
                 class="step-btn"
                 type="button"
-                title="Next page"
-                aria-label="Next page"
+                title="الصفحة التالية"
+                aria-label="الصفحة التالية"
               >
-                &rsaquo;
+                &lsaquo;
               </button>
             </div>
           </div>
 
-          <div class="reciter-pill" title="Single Reciter">
-            <span class="reciter-dot" aria-hidden="true"></span>
-            <span id="reciter-name">Mishary Rashid Alafasy</span>
+          <div class="meta-controls">
+            <select
+              id="theme-select"
+              class="nav-select nav-select-theme"
+              aria-label="اختر مظهر المصحف"
+              title="تغيير مظهر المصحف"
+            >
+              <option value="madani">مصحف المدينة</option>
+              <option value="light">نهاري أبيض</option>
+              <option value="sepia">ورقي دافئ</option>
+              <option value="night">ليلي داكن</option>
+              <option value="streaming">أندلسي دافئ</option>
+            </select>
+
+            <div class="reciter-pill" title="القارئ">
+              <span class="reciter-dot" aria-hidden="true"></span>
+              <span id="reciter-name">مشاري راشد العفاسي</span>
+            </div>
           </div>
         </div>
       </header>
 
       <main class="mushaf-stage">
-        <article id="mushaf-page" class="mushaf-page is-opening-page" aria-label="Mushaf Page">
-          <div class="mushaf-inner-frame">
-            <div class="page-meta-row" dir="ltr">
-              <span id="meta-juz">Juz 1</span>
-              <span id="meta-surah-ar" class="page-meta-ar" dir="rtl">سُورَةُ الْفَاتِحَةِ</span>
-              <span id="meta-page">Page 1</span>
-            </div>
+        <article id="mushaf-page" class="mushaf-page is-opening-page" aria-label="صفحة المصحف">
+          <div class="mushaf-outer-border">
+            <div class="mushaf-inner-frame">
+              <div class="page-meta-row" dir="rtl">
+                <span id="meta-juz" class="page-meta-juz">الجزء ١</span>
+                <span id="meta-surah-ar" class="page-meta-ar">سُورَةُ الْفَاتِحَةِ</span>
+              </div>
 
-            <div id="mushaf-content" class="mushaf-content" dir="rtl" lang="ar">
-              <!-- Rendered dynamically for pages 1..604 -->
-            </div>
+              <div id="mushaf-content" class="mushaf-content" dir="rtl" lang="ar">
+                <!-- تُعرض الآيات ديناميكياً للصفحات ١..٦٠٤ -->
+              </div>
 
-            <footer class="page-footer" dir="ltr">
-              <span class="page-number-badge" id="page-number">١</span>
-            </footer>
+              <footer class="page-footer" dir="rtl">
+                <span class="page-number-badge" id="page-number">١</span>
+              </footer>
+            </div>
           </div>
         </article>
       </main>
 
-      <footer class="player-dock" dir="ltr">
+      <footer class="player-dock" dir="rtl">
         <div class="player-controls">
-          <button
-            id="btn-restart"
-            class="icon-btn"
-            type="button"
-            title="Restart page (R)"
-            aria-label="Restart page recitation"
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-          </button>
-
           <button
             id="btn-play"
             class="play-btn"
             type="button"
-            title="Play / Pause (Space)"
-            aria-label="Play recitation"
+            title="تشغيل / إيقاف مؤقت"
+            aria-label="تشغيل التلاوة"
           >
             <svg id="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
               <path d="M8 5.14v14l11-7-11-7z" />
@@ -130,8 +133,21 @@
             </svg>
           </button>
 
-          <div class="scrubber-wrap">
-            <span id="time-current" class="time-text">0:00</span>
+          <button
+            id="btn-restart"
+            class="icon-btn"
+            type="button"
+            title="إعادة الصفحة"
+            aria-label="إعادة تلاوة الصفحة"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+
+          <div class="scrubber-wrap" dir="ltr">
+            <span id="time-current" class="time-text">٠:٠٠</span>
             <input
               id="audio-scrubber"
               class="scrubber"
@@ -140,30 +156,30 @@
               max="100"
               value="0"
               step="0.01"
-              aria-label="Audio progress"
+              aria-label="شريط التقدم الصوتي"
             />
-            <span id="time-total" class="time-text">0:00</span>
+            <span id="time-total" class="time-text">٠:٠٠</span>
           </div>
 
           <button
             id="btn-auto-next"
             class="auto-btn is-active"
             type="button"
-            title="Auto-advance to next page"
+            title="الانتقال التلقائي للصفحة التالية"
             aria-pressed="true"
-            aria-label="Toggle auto-advance to next page"
+            aria-label="الانتقال التلقائي للصفحة التالية"
           >
-            Auto
+            تلقائي
           </button>
 
           <button
             id="btn-speed"
             class="speed-btn"
             type="button"
-            title="Playback speed"
-            aria-label="Change playback speed"
+            title="سرعة التلاوة"
+            aria-label="تغيير سرعة التلاوة"
           >
-            1x
+            ١x
           </button>
         </div>
       </footer>
