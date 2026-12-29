@@ -8,7 +8,7 @@
     "name": "Mishary Rashid Alafasy",
     "nameArabic": "مشاري راشد العفاسي",
     "style": "Murattal",
-    "audioSrc": "/audio/001-alafasy.mp3",
+    "audioSrc": "./audio/001-alafasy.mp3",
     "fallbackAudioSrc": "https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3"
   },
   "verses": [

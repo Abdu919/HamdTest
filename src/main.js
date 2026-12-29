@@ -27,6 +27,8 @@ let rafId = null;
 let lastActiveIndex = -2;
 let lastSpokenIndex = -2;
 let isScrubbing = false;
+let pendingSeekSec = null;
+let blobObjectUrl = null;
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -37,6 +39,17 @@ function formatTime(seconds) {
 
 function toArabicDigits(num) {
   return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+}
+
+function seekToSeconds(targetSec) {
+  if (!Number.isFinite(targetSec) || targetSec < 0) return;
+  if (audioEl.readyState >= 1) {
+    pendingSeekSec = null;
+    audioEl.currentTime = targetSec;
+    syncHighlight();
+  } else {
+    pendingSeekSec = targetSec;
+  }
 }
 
 function renderMushafLines() {
@@ -81,8 +94,8 @@ function renderMushafLines() {
 
       wordSpan.addEventListener('click', () => {
         if (word.startMs !== null) {
-          audioEl.currentTime = word.startMs / 1000;
-          syncHighlight();
+          const targetSec = word.startMs / 1000;
+          seekToSeconds(targetSec);
           if (audioEl.paused) {
             audioEl.play().catch(() => {});
           }
@@ -164,16 +177,59 @@ function stopSyncLoop() {
   }
 }
 
+async function loadBufferedAudio(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  const blob = await response.blob();
+  if (blobObjectUrl) {
+    URL.revokeObjectURL(blobObjectUrl);
+  }
+  blobObjectUrl = URL.createObjectURL(blob);
+  return blobObjectUrl;
+}
+
 function initAudio() {
+  // Set immediate src first, then upgrade to an in-memory Blob URL so seeking
+  // never resets to 0 on static servers without HTTP Range (206) support.
   audioEl.src = page1.reciter.audioSrc;
+
+  loadBufferedAudio(page1.reciter.audioSrc)
+    .catch(() => loadBufferedAudio(page1.reciter.fallbackAudioSrc))
+    .then((objectUrl) => {
+      const wasPlaying = !audioEl.paused && !audioEl.ended;
+      const resumeTime =
+        pendingSeekSec !== null ? pendingSeekSec : audioEl.currentTime;
+      const rate = audioEl.playbackRate;
+
+      audioEl.src = objectUrl;
+      audioEl.playbackRate = rate;
+      if (resumeTime > 0) {
+        pendingSeekSec = resumeTime;
+      }
+      if (wasPlaying) {
+        audioEl.play().catch(() => {});
+      }
+    })
+    .catch(() => {
+      // Keep direct URL src if fetch fails
+    });
+
   audioEl.addEventListener('error', () => {
-    if (audioEl.src !== page1.reciter.fallbackAudioSrc) {
+    if (!blobObjectUrl && audioEl.src !== page1.reciter.fallbackAudioSrc) {
       audioEl.src = page1.reciter.fallbackAudioSrc;
     }
   });
 
   audioEl.addEventListener('loadedmetadata', () => {
     timeTotalEl.textContent = formatTime(audioEl.duration);
+    if (pendingSeekSec !== null) {
+      const target = pendingSeekSec;
+      pendingSeekSec = null;
+      audioEl.currentTime = target;
+      syncHighlight();
+    }
   });
 
   audioEl.addEventListener('play', () => {
