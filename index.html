@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سورة الفاتحة — الصفحة ١ | Word-by-Word Quran Recitation</title>
+    <meta
+      name="description"
+      content="Listen to Surah Al-Fatihah (Page 1) recited by Mishary Rashid Alafasy with real-time word-by-word highlighting."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e4f'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fbf7ed' font-size='34' font-family='serif'%3E%D9%A1%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600&family=Scheherazade+New:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="top-bar" dir="ltr">
+        <div class="top-bar-inner">
+          <div class="brand">
+            <span class="brand-badge">Page 1</span>
+            <h1 class="brand-title">Surah Al-Fatihah</h1>
+          </div>
+          <div class="reciter-pill" title="Single Reciter">
+            <span class="reciter-dot" aria-hidden="true"></span>
+            <span id="reciter-name">Mishary Rashid Alafasy</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="mushaf-stage">
+        <article class="mushaf-page" aria-label="سورة الفاتحة — الصفحة ١">
+          <div class="mushaf-inner-frame">
+            <div class="page-meta-row" dir="ltr">
+              <span>Juz 1</span>
+              <span class="page-meta-ar" dir="rtl">سُورَةُ الْفَاتِحَةِ</span>
+              <span>Page 1</span>
+            </div>
+
+            <div class="surah-banner" role="heading" aria-level="2">
+              <div class="surah-banner-ornament">
+                <span class="surah-title-ar" id="surah-title-ar">سُورَةُ الْفَاتِحَةِ</span>
+              </div>
+              <div class="surah-subtitle" dir="ltr">Al-Fatihah · Makkiyah · 7 Verses</div>
+            </div>
+
+            <div id="mushaf-lines" class="mushaf-lines" dir="rtl" lang="ar">
+              <!-- Lines 2-8 rendered dynamically from page1.json -->
+            </div>
+
+            <footer class="page-footer" dir="ltr">
+              <span class="page-number-badge" id="page-number">١</span>
+            </footer>
+          </div>
+        </article>
+
+        <section class="live-word-bar" id="live-word-bar" dir="ltr" aria-live="polite">
+          <span class="live-word-label">Active Word</span>
+          <span class="live-word-ar" id="live-word-ar" dir="rtl" lang="ar">—</span>
+          <span class="live-word-translit" id="live-word-translit">Click any word or press Play</span>
+          <span class="live-word-meaning" id="live-word-meaning"></span>
+        </section>
+      </main>
+
+      <footer class="player-dock" dir="ltr">
+        <div class="player-controls">
+          <button
+            id="btn-restart"
+            class="icon-btn"
+            type="button"
+            title="Restart (R)"
+            aria-label="Restart recitation"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+
+          <button
+            id="btn-play"
+            class="play-btn"
+            type="button"
+            title="Play / Pause (Space)"
+            aria-label="Play recitation"
+          >
+            <svg id="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+            <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+            </svg>
+          </button>
+
+          <div class="scrubber-wrap">
+            <span id="time-current" class="time-text">0:00</span>
+            <input
+              id="audio-scrubber"
+              class="scrubber"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              step="0.01"
+              aria-label="Audio progress"
+            />
+            <span id="time-total" class="time-text">0:00</span>
+          </div>
+
+          <button
+            id="btn-speed"
+            class="speed-btn"
+            type="button"
+            title="Playback speed"
+            aria-label="Change playback speed"
+          >
+            1x
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <audio id="quran-audio" preload="auto"></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
